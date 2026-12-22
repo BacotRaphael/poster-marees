@@ -1,0 +1,5 @@
+.Rhistory
+.Rproj.user/
+*.Rproj
+__pycache__/
+Rplots.pdf
