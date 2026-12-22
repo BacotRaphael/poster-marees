@@ -225,10 +225,11 @@ ggsave(plot = p_final, filename = f_affiche_pdf,
 message("Écrit : ", f_affiche_pdf)
 
 ## png
+showtext_opts(dpi = 300)   # même dpi que ggsave, sinon showtext dessine le texte à 96 dpi
 ggsave(plot = p_final, filename = f_affiche_png,
-       device = "png", width = 14, height = 20, dpi = 300, bg = "white") 
-message("Écrit : ", f_affiche_png)  
-
+       device = ragg::agg_png, width = 14, height = 20, dpi = 300, bg = "white")
+showtext_opts(dpi = 96)    # remet la valeur par défaut
+message("Écrit : ", f_affiche_png)
 ## -----------------------------------------------------------------------------
 ## Pistes d'amélioration (non faites)
 ## -----------------------------------------------------------------------------

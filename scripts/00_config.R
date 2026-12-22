@@ -25,3 +25,4 @@ f_lunes        <- file.path(dir_intermediate, "lunes_cabaigne_2027.csv")        
 f_marees       <- file.path(dir_output,       "marees_bretteville_sur_ay.xlsx")    # sortie de 02, entrée de 03
 f_marees_fmt   <- file.path(dir_output,       "marees_bretteville_sur_ay_formatted.xlsx")  # sortie de 03, entrée de 04
 f_affiche_pdf  <- file.path(dir_affiche,      "horaire_marees_final_2027.pdf")     # sortie de 04
+f_affiche_png  <- file.path(dir_affiche,      "horaire_marees_final_2027.png")     # sortie de 04
