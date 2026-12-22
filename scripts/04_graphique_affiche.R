@@ -224,12 +224,15 @@ ggsave(plot = p_final, filename = f_affiche_pdf,
        device = cairo_pdf, width = 14, height = 20, dpi = 300, bg = "white")
 message("Écrit : ", f_affiche_pdf)
 
-## png
-showtext_opts(dpi = 300)   # même dpi que ggsave, sinon showtext dessine le texte à 96 dpi
+## png (device Cairo : respecte les bandes dures du fond, contrairement à ragg)
+showtext_opts(dpi = 300)
 ggsave(plot = p_final, filename = f_affiche_png,
-       device = ragg::agg_png, width = 14, height = 20, dpi = 300, bg = "white")
-showtext_opts(dpi = 96)    # remet la valeur par défaut
+       device = \(filename, width, height, ...)
+         png(filename, width = width, height = height, units = "in", res = 300, type = "cairo"),
+       width = 14, height = 20, dpi = 300, bg = "white")
+showtext_opts(dpi = 96)
 message("Écrit : ", f_affiche_png)
+
 ## -----------------------------------------------------------------------------
 ## Pistes d'amélioration (non faites)
 ## -----------------------------------------------------------------------------
