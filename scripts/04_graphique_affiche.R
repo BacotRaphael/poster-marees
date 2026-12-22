@@ -219,10 +219,15 @@ layout <- plot_spacer() + plot_spacer() + plot_spacer() +
 
 p_final <- layout + plot_layout(widths = c(1, 80, 1), heights = c(1, 80, 1))
 
+## pdf 
 ggsave(plot = p_final, filename = f_affiche_pdf,
        device = cairo_pdf, width = 14, height = 20, dpi = 300, bg = "white")
 message("Écrit : ", f_affiche_pdf)
 
+## png
+ggsave(plot = p_final, filename = f_affiche_png,
+       device = "png", width = 14, height = 20, dpi = 300, bg = "white") 
+message("Écrit : ", f_affiche_png)  
 
 ## -----------------------------------------------------------------------------
 ## Pistes d'amélioration (non faites)
